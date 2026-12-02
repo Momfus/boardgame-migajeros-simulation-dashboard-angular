@@ -46,6 +46,29 @@ import { JUGADORES } from '../core/tipos';
             </button>
             <span class="ml-2 text-sm text-stone-600">{{ mostrado() ? 'Sí' : 'No' }}</span>
           }
+          @case ('boolOPorJugadores') {
+            <label class="mb-2 flex items-center gap-2 text-xs text-stone-600">
+              <input type="checkbox" class="size-4 accent-bordo" [checked]="esObjeto()" (change)="alternarFormaBool($any($event.target).checked)">
+              Distinto según cantidad de jugadores
+            </label>
+            @if (esObjeto()) {
+              <div class="grid grid-cols-4 gap-2">
+                @for (n of jugadores; track n) {
+                  <label class="flex flex-col items-center gap-1 text-center">
+                    <span class="block text-xs font-semibold text-stone-500">{{ n }}J</span>
+                    <input type="checkbox" class="size-5 accent-turquesa" [checked]="!!mostrado()?.[n]" (change)="emitirJugadorBool(n, $any($event.target).checked)">
+                  </label>
+                }
+              </div>
+            } @else {
+              <button type="button" role="switch" [attr.aria-checked]="!!mostrado()" (click)="emitir(!mostrado())"
+                      class="relative inline-flex h-6 w-11 items-center rounded-full transition"
+                      [class]="mostrado() ? 'bg-turquesa' : 'bg-stone-300'">
+                <span class="inline-block size-5 rounded-full bg-white shadow transition" [class]="mostrado() ? 'translate-x-5.5' : 'translate-x-0.5'"></span>
+              </button>
+              <span class="ml-2 text-sm text-stone-600">{{ mostrado() ? 'Sí' : 'No' }}</span>
+            }
+          }
           @case ('opciones') {
             <select class="entrada" [ngModel]="mostrado()" (ngModelChange)="emitir($event)">
               @for (o of campo().opciones ?? []; track o.valor) {
@@ -140,6 +163,16 @@ export class CampoRegla {
     this.cambio.emit({ ...(this.mostrado() ?? {}), [n]: v });
   }
 
+  emitirJugadorBool(n: number, v: boolean): void {
+    this.cambio.emit({ ...(this.mostrado() ?? {}), [n]: v });
+  }
+
+  alternarFormaBool(porJugadores: boolean): void {
+    const actual = this.mostrado();
+    if (porJugadores) this.cambio.emit(Object.fromEntries(JUGADORES.map((j) => [j, !!actual])));
+    else this.cambio.emit(typeof actual === 'object' && actual ? !!actual[5] : false);
+  }
+
   alternarForma(porJugadores: boolean): void {
     const actual = this.mostrado();
     if (porJugadores) {
@@ -155,7 +188,7 @@ export class CampoRegla {
     const op = this.campo().opciones?.find((o) => o.valor === v);
     if (op) return op.texto;
     if (Array.isArray(v)) return v.join(', ');
-    if (v && typeof v === 'object') return JUGADORES.map((n) => `${n}J: ${Array.isArray(v[n]) ? v[n].join(',') : (v[n] ?? '—')}`).join(' · ');
+    if (v && typeof v === 'object') return JUGADORES.map((n) => `${n}J: ${Array.isArray(v[n]) ? v[n].join(',') : typeof v[n] === 'boolean' ? (v[n] ? 'Sí' : 'No') : (v[n] ?? '—')}`).join(' · ');
     return String(v ?? '—');
   }
 }

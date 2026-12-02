@@ -11,5 +11,6 @@ export const routes: Routes = [
   { path: 'partida', loadComponent: () => import('./paginas/partida').then((m) => m.PartidaPagina), title: 'Partida narrada · Migajeros' },
   { path: 'configuraciones', loadComponent: () => import('./paginas/configuraciones').then((m) => m.ConfiguracionesPagina), title: 'Configuraciones · Migajeros' },
   { path: 'cartas', loadComponent: () => import('./paginas/cartas').then((m) => m.CartasPagina), title: 'Cartas del GDD · Migajeros' },
+  { path: 'tutorial', loadComponent: () => import('./paginas/tutorial').then((m) => m.TutorialPagina), title: 'Tutorial · Migajeros' },
   { path: '**', redirectTo: '' },
 ];

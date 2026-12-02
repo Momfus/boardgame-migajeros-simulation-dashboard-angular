@@ -11,9 +11,10 @@ interface ResumenSet {
   cartas: Record<string, number>; conquistas: number; archivo?: string;
 }
 
+import { Ayuda } from '../shared/ayuda';
 @Component({
   selector: 'app-configuraciones',
-  imports: [FormsModule],
+  imports: [FormsModule, Ayuda],
   template: `
     <h1 class="titulo-pagina">Configuraciones</h1>
     <p class="subtitulo">Guardá tu configuración como un <b>set de reglas con nombre</b> para ir alternando versiones, y exportala a un archivo
@@ -31,7 +32,7 @@ interface ResumenSet {
         }
         <div class="mt-4 space-y-3">
           <label class="block"><span class="etiqueta">Nombre del set</span>
-            <input class="entrada mt-1" [ngModel]="nombre()" (ngModelChange)="nombre.set($event)" placeholder="Ej.: v1.3 con meta 28 en 6J"></label>
+            <input class="entrada mt-1" [ngModel]="nombre()" (ngModelChange)="nombre.set($event)" placeholder="Ej.: v1.7 con meta 26 en 6J"></label>
           <label class="block"><span class="etiqueta">Descripción (opcional)</span>
             <textarea class="entrada mt-1" rows="2" [ngModel]="descripcion()" (ngModelChange)="descripcion.set($event)" placeholder="Qué probaste con este set"></textarea></label>
           <div class="flex flex-wrap gap-2">
@@ -43,7 +44,7 @@ interface ResumenSet {
 
       <!-- Importar -->
       <section class="tarjeta">
-        <h2 class="text-lg font-semibold">📥 Importar archivo</h2>
+        <h2 class="text-lg font-semibold">📥 Importar archivo<app-ayuda texto="Abre un .json exportado desde este tablero. Los parámetros de reglamentos viejos (por ejemplo, el escalado de mazo) se ignoran." /></h2>
         <p class="mt-1 text-sm text-stone-500">Elegí un <code>.json</code> exportado desde este programa, en esta u otra computadora.</p>
         <input type="file" accept=".json,application/json" class="mt-4 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-bordo file:px-3 file:py-2 file:text-crema"
                (change)="leerArchivo($event)">
@@ -66,7 +67,7 @@ interface ResumenSet {
     <!-- Sets -->
     <section class="tarjeta mt-6">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold">🗂️ Mis sets de reglas</h2>
+        <h2 class="text-lg font-semibold">🗂️ Mis sets de reglas<app-ayuda texto="Un set guarda todo (reglas, variantes, bots, cartas y Conquistas) con un nombre. Cargar uno lo vuelve la configuración activa; antes se guarda un respaldo." /></h2>
         <button class="text-sm text-stone-500 hover:underline" (click)="cargarLista()">↻ Actualizar</button>
       </div>
       <p class="text-sm text-stone-500">Se guardan en <code>simulador-python/sets/</code>. "Cargar" lo vuelve la configuración activa (para Reglas, Variantes, Ejecutar y Jugar).</p>
@@ -213,13 +214,13 @@ export class ConfiguracionesPagina {
   }
 
   textoCartas(s: ResumenSet): string {
-    const version = (k: string) => (k === 'cartas.json' ? 'v1.1' : k.replace('cartas_', '').replace('.json', '').replace('_', '.'));
-    return Object.entries(s.cartas ?? {}).map(([k, v]) => `${version(k)}: ${v} cartas`).join(' · ');
+    return Object.entries(s.cartas ?? {}).filter(([k]) => k === 'cartas_v1_3.json').map(([, v]) => `${v} cartas`).join(' · ');
   }
   variantesDe(p: any): number { return Object.keys(p?.config?.variantes ?? {}).length; }
   cartasDe(p: any): string {
-    return Object.entries(p?.datos ?? {}).filter(([k]) => k.startsWith('cartas'))
-      .map(([k, d]: [string, any]) => `${k}: ${(d.cartas ?? []).reduce((a: number, c: any) => a + (c.escala?.length ?? 0), 0)} cartas`).join(' · ');
+    // Solo cuenta el mazo vigente; los archivos de cartas de reglamentos viejos se ignoran al importar.
+    return Object.entries(p?.datos ?? {}).filter(([k]) => k === 'cartas_v1_3.json')
+      .map(([, d]: [string, any]) => `${(d.cartas ?? []).reduce((a: number, c: any) => a + (c.copias ?? c.escala?.length ?? 0), 0)} cartas`).join(' · ');
   }
   fecha(iso: string): string { return iso ? new Date(iso).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' }) : '—'; }
   enc(s: string): string { return encodeURIComponent(s); }

@@ -6,16 +6,17 @@ import { PerfilBot } from '../core/tipos';
 
 interface Deslizador { clave: keyof PerfilBot; texto: string; ayuda: string; max: number; paso: number }
 
+import { Ayuda } from '../shared/ayuda';
 @Component({
   selector: 'app-bots',
-  imports: [FormsModule],
+  imports: [FormsModule, Ayuda],
   template: `
     <h1 class="titulo-pagina">Bots</h1>
     <p class="subtitulo">Los bots reemplazan a las personas en la simulación. Ajustá qué tipo de jugadores se sientan a la mesa y cómo juega cada uno.</p>
 
     @if (store.config(); as cfg) {
       <section class="tarjeta mt-6">
-        <h2 class="text-lg font-semibold">Mezcla de la mesa</h2>
+        <h2 class="text-lg font-semibold">Mezcla de la mesa<app-ayuda texto="Para cada asiento se sortea un perfil según estos pesos. Con 2 adaptativos y 1 de cada otro, el adaptativo sale 2 de cada 5 veces." /></h2>
         <p class="text-sm text-stone-500">Peso con el que se sortea el perfil de cada asiento. 0 = no participa.</p>
         <div class="mt-4 flex h-4 overflow-hidden rounded-full bg-stone-100">
           @for (p of reparto(); track p.nombre) {

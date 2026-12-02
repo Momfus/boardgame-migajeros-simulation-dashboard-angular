@@ -1,19 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ConfigStore } from './core/config-store';
+import { Paloma } from './shared/paloma';
 
 interface ItemMenu { ruta: string; texto: string; icono: string; exacto?: boolean }
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Paloma],
   template: `
     <div class="flex min-h-dvh">
       <!-- Barra lateral -->
       <aside class="fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-bordo text-crema transition-transform lg:translate-x-0"
              [class.-translate-x-full]="!menuAbierto()">
         <div class="flex items-center gap-3 px-5 py-6">
-          <img src="favicon.svg" alt="" class="size-10 rounded-xl ring-2 ring-alerta/60">
+          <span class="rounded-2xl bg-crema/95 p-0.5 ring-2 ring-alerta/60"><app-paloma avatar="reina" [tam]="40" /></span>
           <div>
             <div class="text-lg font-extrabold tracking-wide">MIGAJEROS</div>
             <div class="text-xs text-crema/70">Tablero de simulación</div>
@@ -38,7 +39,7 @@ interface ItemMenu { ruta: string; texto: string; icono: string; exacto?: boolea
         </div>
       </aside>
       @if (menuAbierto()) {
-        <div class="fixed inset-0 z-20 bg-black/30 lg:hidden" (click)="menuAbierto.set(false)"></div>
+        <div class="fixed inset-0 z-20 cursor-pointer bg-black/30 lg:hidden" (click)="menuAbierto.set(false)"></div>
       }
 
       <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
@@ -82,6 +83,7 @@ export class App {
   protected readonly menuAbierto = signal(false);
   protected readonly menu: ItemMenu[] = [
     { ruta: '/', texto: 'Inicio', icono: '🏠', exacto: true },
+    { ruta: '/tutorial', texto: 'Tutorial', icono: '🧭' },
     { ruta: '/reglas', texto: 'Reglas base', icono: '📜' },
     { ruta: '/variantes', texto: 'Variantes', icono: '🧪' },
     { ruta: '/bots', texto: 'Bots', icono: '🤖' },

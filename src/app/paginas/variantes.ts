@@ -7,13 +7,14 @@ import { asignar, borrar, mezclar, obtener, tiene } from '../core/rutas';
 import { CampoRegla } from '../shared/campo-regla';
 import { TablaAsientos } from '../shared/tabla-asientos';
 
+import { Ayuda } from '../shared/ayuda';
 @Component({
   selector: 'app-variantes',
-  imports: [FormsModule, CampoRegla, TablaAsientos],
+  imports: [FormsModule, CampoRegla, TablaAsientos, Ayuda],
   template: `
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="titulo-pagina">Variantes</h1>
+        <h1 class="titulo-pagina">Variantes<app-ayuda texto="Una variante hereda todo de las Reglas base y solo cambia lo que marcás con Cambiar. Así comparás una idea contra la oficial." /></h1>
         <p class="subtitulo">Cada variante es una versión alternativa de las reglas. Activá "Cambiar" solo en lo que querés probar; el resto se hereda de la base.</p>
       </div>
       <button class="btn-primario" (click)="nueva()">＋ Nueva variante</button>
@@ -81,7 +82,7 @@ import { TablaAsientos } from '../shared/tabla-asientos';
 
             @for (g of grupos; track g.titulo) {
               <section class="tarjeta">
-                <h2 class="flex items-center gap-2 font-semibold"><span>{{ g.icono }}</span>{{ g.titulo }}</h2>
+                <h2 class="flex items-center gap-2 font-semibold"><span>{{ g.icono }}</span>{{ g.titulo }}<app-ayuda [texto]="g.descripcion" /></h2>
                 <div class="mt-3 grid gap-3 xl:grid-cols-2">
                   @for (c of g.campos; track c.ruta) {
                     <app-campo-regla [campo]="c" [enVariante]="true"

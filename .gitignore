@@ -1,4 +1,16 @@
+# Dependencias y compilados
 node_modules/
 dist/
 .angular/
 out-tsc/
+
+# macOS / editores
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs y entornos locales
+npm-debug.log*
+*.log
+.env

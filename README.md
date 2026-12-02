@@ -66,11 +66,11 @@ Para sumar una regla nueva al formulario, agregala en `src/app/core/campos.ts` (
    ```
 3. Corré una simulación rápida y abrí el reporte:
    ```bash
-   python3 simular.py --partidas 50 --variantes v1_3_oficial --abrir
+   python3 simular.py --partidas 50 --variantes v1_6_oficial --abrir
    ```
 4. (Opcional) Mirá una partida narrada jugada a jugada:
    ```bash
-   python3 simular.py --narrar --jugadores 4 --variantes v1_3_oficial
+   python3 simular.py --narrar --jugadores 4 --variantes v1_6_oficial
    ```
 5. Para usarlo desde el tablero, dejá corriendo el servidor (no se cierra hasta Ctrl+C):
    ```bash
