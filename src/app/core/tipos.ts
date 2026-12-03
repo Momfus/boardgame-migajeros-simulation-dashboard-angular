@@ -62,7 +62,7 @@ export interface FilaEscala {
   /** v1.6: duración estimada en minutos (turnos × 38 s). Las salidas viejas no la traen. */
   minutos?: number;
   trueques_descarte?: number;
-  /** v1.7: «¡Amigo, date cuenta!» jugadas sin gastar acción, compras al Mercado, Releer y Renovar (por partida). */
+  /** v1.7: «¡Date Cuenta!» jugadas sin gastar acción, compras al Mercado, Releer y Renovar (por partida). */
   amigo_libre?: number;
   compras_mercado?: number;
   releer?: number;

@@ -18,7 +18,7 @@ const METRICAS_OPCIONALES: { clave: Metrica; texto: string; pct: boolean; corto:
   { clave: 'promesas', texto: '🤞 Promesas por partida', pct: false, corto: '🤞 Promesas' },
   { clave: 'promesas_cumplidas', texto: '💌 Promesas cumplidas por partida', pct: false, corto: '💌 Cumplidas' },
   { clave: 'promesas_rotas', texto: '💔 Promesas rotas por partida', pct: false, corto: '💔 Rotas' },
-  { clave: 'amigo_libre', texto: '🫂 «¡Amigo!» sin gastar acción por partida (v1.7)', pct: false, corto: '🫂 Amigo libre' },
+  { clave: 'amigo_libre', texto: '🫂 «¡Date Cuenta!» sin gastar acción por partida (v1.7)', pct: false, corto: '🫂 Amigo libre' },
   { clave: 'compras_mercado', texto: '🛒 Compras al Mercado por partida', pct: false, corto: '🛒 Mercado' },
   { clave: 'releer', texto: '📜 Releer el Chat por partida', pct: false, corto: '📜 Releer' },
 ];
@@ -31,7 +31,7 @@ const METRICAS: { clave: Metrica; texto: string; pct: boolean }[] = [
   { clave: 'crisis', texto: 'Crisis por partida', pct: false },
   { clave: 'caprichos', texto: 'Caprichos por partida', pct: false },
   { clave: 'rf_accion', texto: 'Red Flags jugadas como acción', pct: false },
-  { clave: 'dc_intervencion', texto: '«¡Amigo, Date Cuenta!» por partida', pct: false },
+  { clave: 'dc_intervencion', texto: '«¡Date Cuenta!» por partida', pct: false },
   { clave: 'reacciones', texto: 'Reacciones con Excusas', pct: false },
   { clave: 'tratos', texto: 'Tratos por partida', pct: false },
 ];
@@ -160,7 +160,7 @@ import { Ayuda, PalomaGuia } from '../shared/ayuda';
         <table class="mt-3 w-full min-w-[900px] text-sm tabular-nums">
           <thead><tr class="border-b border-stone-200 text-xs text-stone-500">
             <th class="py-2 text-left">Variante</th><th>J</th><th>% Rey</th><th>% DC</th><th>% Trabada</th><th>Rondas</th>
-            <th>Caprichos</th><th>Crisis</th><th>RF acción</th><th>¡Amigo!</th><th>Reacciones</th><th>Tratos</th>
+            <th>Caprichos</th><th>Crisis</th><th>RF acción</th><th>¡Date Cuenta!</th><th>Reacciones</th><th>Tratos</th>
             @for (o of opcionales(); track o.clave) { <th>{{ o.corto }}</th> }
           </tr></thead>
           <tbody>

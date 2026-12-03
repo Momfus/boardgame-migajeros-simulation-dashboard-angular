@@ -24,7 +24,7 @@ En **Resultados** el gráfico "Ventaja por asiento" muestra si quedó parejo.
 - **Bots**: mezcla de perfiles en la mesa y cómo juega cada uno.
 - **Ejecutar**: elegís variantes, jugadores y partidas, con progreso en vivo.
 - **Resultados y KPIs**: objetivos editables, semáforo por variante y escala, comparación, detalle y tabla.
-- **Jugar**: partida real en la compu con las reglas del motor. Jugadores humanos (se pasan la compu) e IA (5 perfiles), turno a turno: trato, acciones, reacciones, «¡Amigo!» y cierre. Opción de ver todas las manos para depurar.
+- **Jugar**: partida real en la compu con las reglas del motor. Jugadores humanos (se pasan la compu) e IA (5 perfiles), turno a turno: trato, acciones, reacciones, «¡Date Cuenta!» y cierre. Opción de ver todas las manos para depurar.
 - **Configuraciones**: guardar la configuración activa como *set de reglas* con nombre, cargar/borrar sets, exportar a un `.json` (reglas, variantes, bots, cartas y Conquistas) e importarlo en otra compu (aplicar ya o guardar como set; antes se guarda un respaldo en `simulador-python/config/respaldo/`).
 - **Partida narrada**: una partida jugada a jugada (repetible con semilla).
 - **Cartas del GDD**: referencia de cartas y Conquistas.

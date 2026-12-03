@@ -47,7 +47,7 @@ import { Paloma } from '../shared/paloma';
         <li class="rounded-xl bg-crema p-3"><b class="text-bordo">👑 La meta viene en la Conquista</b><br>Cada Conquista trae impresa su meta para 3 · 4 · 5 · 6 jugadores. Chau tabla de metas + modificador. Lo ves en Cartas.</li>
         <li class="rounded-xl bg-crema p-3"><b class="text-bordo">🚩 Siempre 3 Red Flags para salir</b><br>En todas las escalas. Tope de Migajas para salir: 8 · 10 · 8 · 8. En «Amor Fugaz»: 2 Red Flags (3 en 5–6 jugadores), sin tope.</li>
         <li class="rounded-xl bg-crema p-3"><b class="text-bordo">🗑️ Afuera: Trueque de Descarte y Borrador</b><br>El Borrador queda como variante opcional «Chat privado» (<code>v1_7_chat_privado</code>). El Trueque solo sirve para comparar con la v1.6.</li>
-        <li class="rounded-xl bg-crema p-3"><b class="text-bordo">🫂 «¡Amigo, date cuenta!» no gasta acción</b><br>Una vez por turno la jugás gratis. Compensa la salida que se perdió con el Trueque.</li>
+        <li class="rounded-xl bg-crema p-3"><b class="text-bordo">🫂 «¡Date Cuenta!» no gasta acción</b><br>Una vez por turno la jugás gratis. Compensa la salida que se perdió con el Trueque.</li>
         <li class="rounded-xl bg-crema p-3"><b class="text-bordo">🙋 «¿Quién me da bola?» con 5 y 6</b><br>Con mesas grandes la negociación es una ronda de ofertas: pedís una familia, cada uno ofrece una vez y elegís.</li>
         <li class="rounded-xl bg-crema p-3"><b class="text-bordo">💘 Amor Fugaz con El Casi Algo</b><br>Meta 22 en todas las escalas. Se recomienda El Casi Algo como primera Conquista: es la más pareja.</li>
       </ul>

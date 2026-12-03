@@ -68,7 +68,7 @@ export const GRUPOS: GrupoCampos[] = [
       { ruta: 'acciones_por_turno', etiqueta: 'Acciones por turno', ayuda: 'Acciones del Paso 3 (v1.7: 2).', tipo: 'numero', min: 1, max: 4 },
       { ruta: 'capricho_max_por_turno', etiqueta: 'Caprichos por turno', ayuda: 'Máximo de Caprichos cumplidos por turno (v1.7: 1).', tipo: 'numero', min: 1, max: 3 },
       { ruta: 'mano_max', etiqueta: 'Límite de mano', ayuda: 'Cartas en mano al cerrar el turno (v1.7: 5).', tipo: 'numero', min: 3, max: 8 },
-      { ruta: 'amigo_sin_accion', etiqueta: '«¡Amigo, date cuenta!» no gasta acción', ayuda: 'v1.7: sí. Una vez por turno podés jugar una carta de «¡Amigo, date cuenta!» sin gastar una de tus 2 acciones. También en «Amor Fugaz».', tipo: 'bool' },
+      { ruta: 'amigo_sin_accion', etiqueta: '«¡Date Cuenta!» no gasta acción', ayuda: 'v1.7: sí. Una vez por turno podés jugar una carta de «¡Date Cuenta!» sin gastar una de tus 2 acciones. También en «Amor Fugaz».', tipo: 'bool' },
       { ruta: 'borrador_max', etiqueta: 'Cartas en el Borrador', ayuda: 'Carta oculta protegida de robos. v1.7: 0 (sale del juego base; queda como variante opcional «Chat privado» con 1).', tipo: 'numero', min: 0, max: 2 },
       { ruta: 'releer_chat', etiqueta: 'Se puede Releer el Chat', ayuda: 'Pagar para tomar cualquier carta del Archivo (v1.7: sí; «Amor Fugaz»: no se usa).', tipo: 'bool' },
       { ruta: 'trueque_descarte', etiqueta: 'Trueque de Descarte', ayuda: 'Descartar 2 cartas de la mano para tomar la de arriba del Archivo. v1.7: no (se sacó del juego; sirve para comparar con la v1.6).', tipo: 'bool' },
